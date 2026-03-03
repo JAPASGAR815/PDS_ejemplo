@@ -1,0 +1,99 @@
+
+-------------------------------------------------
+        Guía de Instalación y Prueba
+-------------------------------------------------
+
+Pre-requisito: Python 3.6 o superior
+---
+Verificar si ya está instalado: python --version o bien python3 --version
+
+Si no está instalado, descargar Python e instalarlo.
+
+Windows/Mac: https://python.org/downloads/
+
+Linux (Ubuntu/Debian):
+sudo apt update
+sudo apt install python3 python3-pip
+
+
+
+Paso1: Crea un entorno virtual (opcional pero recomendado)
+
+python -m venv venv
+
+# Activar entorno virtual:
+
+# En WINDOWS:
+venv\Scripts\activate
+
+# En MAC/LINUX:
+source venv/bin/activate
+
+Nota: Cuando el entorno virtual está activado, verás (venv) al principio de la línea de comandos.
+
+Paso2: Instala flask
+
+# Con entorno virtual activado:
+pip install flask
+
+# Verificar instalación:
+pip show flask
+
+Paso3: Ejecuta la aplicación
+
+python app_simple.py
+
+Paso4: Comprueba que funciona
+
+Abre tu navegador a http://127.0.0.1:8080
+
+Paso5: Detener la Aplicación
+En la terminal donde se está ejecutando:
+
+Presiona Ctrl + C
+
+Si usaste entorno virtual: deactivate (para salir del entorno)
+
+
+
+
+Solución de Problemas Comunes
+------------
+
+Error: "python no se reconoce"
+Solución: Asegúrate de que Python está instalado y en el PATH
+
+En Windows, reinstala Python marcando "Add Python to PATH"
+
+
+Error: "Flask no está instalado"
+bash
+# Asegúrate de que el entorno virtual está activado
+# Verás (venv) al inicio de la línea
+pip install flask
+
+
+Error: "Address already in use"
+Solución: Cambia el puerto en el código:
+
+python
+# En app.py, línea final, cambiar:
+app.run(host="127.0.0.1", port=8080, debug=True)
+# Por ejemplo, a puerto 8081:
+app.run(host="127.0.0.1", port=8081, debug=True)
+
+
+Error: "No module named venv"
+bash
+# En Ubuntu/Debian:
+sudo apt install python3-venv
+
+# En Windows/Mac, reinstala Python
+
+
+Error: La página no carga en el navegador
+Verifica que el servidor está corriendo (terminal sin errores)
+
+Asegúrate de usar la URL correcta: http://127.0.0.1:8080
+
+Verifica que no hay firewall bloqueando el puerto 8080
